@@ -21,9 +21,10 @@ v&0&r
 M_c=\begin{pmatrix}
 x+ia&v/2\\
 v/2&(u+w)/2+ik
-\end{pmatrix},\qquad
-N_q=I+tM_q,\quad N_c=I+tM_c.
+\end{pmatrix}.
 ```
+
+Set $`N_q=I+tM_q`$ and $`N_c=I+tM_c`$.
 
 The Hamiltonian derivation $`J=J_{E_{33}}`$ has active matrix $`E_{12}-E_{21}`$, in block coordinates, and spectator matrix $`i\mathrm{diag}(0,1)`$. Thus $`T(k,a)-T(-k,a)=2tkJ`$. Let $`S`$ be the symmetric part of $`(T(k,a)-I)/t`$. Its sign-independent skew part $`A`$ is multiplication by $`ia`$ on each $`(X_{1j},Y_{1j})`$ pair, so $`\{A,J\}=0`$. Direct block multiplication gives the exact anticommutator
 

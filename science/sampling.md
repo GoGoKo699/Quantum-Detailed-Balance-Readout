@@ -33,7 +33,7 @@ a_L(t;P,Q)=\tfrac12\big[p_L(t;P,Q)-p_L(t;Q,P)\big].
 
 Reversing the preparation and outcome labels in the same basis gives the antisymmetric matrix element of $`e^{tL}`$. The linear functional on the channel matrix defined by this difference vanishes on Hamiltonian derivations. The [observation kernel](observations.md) yields a finite spanning family of pairs and a fixed linear map from its antisymmetric entries to $`\mathcal P(e^{tL}|_V)`$. This follows by selecting a basis of the dual quotient from the family of pair functionals. The identity component of each projector cancels in the difference because the channel is unital and trace preserving.
 
-Uniformly over admissible generators, for $`0<t\leq t_0`$,
+Uniformly over admissible generators, for $`0\lt t\leq t_0`$,
 
 ```math
 \left\|
@@ -80,7 +80,7 @@ D(p\Vert q)\leq\sum_j\frac{(p_j-q_j)^2}{q_j}
 \leq d^2\frac{e^{-2\gamma t}\min\{4,t^2\delta^2\}}{1-e^{-\gamma t}}.
 ```
 
-The first inequality is $`\log x\leq x-1`$ with the probabilities summed over outcomes. At $`t=0`$ the two laws coincide. For $`0<t\leq 1`$, the denominator is bounded below by $`(1-e^{-\gamma})t`$, so the bound is $`C t\delta^2`$. On $`t\geq 1`$, it is at most a constant times $`t^2\delta^2e^{-2\gamma t}`$. In particular,
+The first inequality is $`\log x\leq x-1`$ with the probabilities summed over outcomes. At $`t=0`$ the two laws coincide. For $`0\lt t\leq 1`$, the denominator is bounded below by $`(1-e^{-\gamma})t`$, so the bound is $`C t\delta^2`$. On $`t\geq 1`$, it is at most a constant times $`t^2\delta^2e^{-2\gamma t}`$. In particular,
 
 ```math
 D(p\Vert q)\leq C\delta^2\min\{t,1\}\qquad(t\geq 0).
@@ -92,7 +92,7 @@ The same calculation bounds transcript relative entropy by $`C\delta^2\mathbb{E}
 
 ## Every deterministic single delay needs cubic shot complexity
 
-The [exact alias](alias.md) supplies fixed constants $`a,t_0>0`$ and, for each $`0<t\leq t_0`$, a null and an alternative with identical complete data at that delay and alternative defect at least $`at`$. Both satisfy the norm bound. At an arbitrary $`t\geq t_0`$, take the pair for $`t_0`$ and multiply both generators by $`t_0/t`$. This preserves physical admissibility and the norm bound. Their observed channels at the new delay equal the original observed channels at $`t_0`$, and their alternative defect is at least $`a t_0^2/t`$.
+The [exact alias](alias.md) supplies fixed constants $`a,t_0\gt0`$ and, for each $`0\lt t\leq t_0`$, a null and an alternative with identical complete data at that delay and alternative defect at least $`at`$. Both satisfy the norm bound. At an arbitrary $`t\geq t_0`$, take the pair for $`t_0`$ and multiply both generators by $`t_0/t`$. This preserves physical admissibility and the norm bound. Their observed channels at the new delay equal the original observed channels at $`t_0`$, and their alternative defect is at least $`a t_0^2/t`$.
 
 For sufficiently small $`\delta`$, these two aliases together cover
 
@@ -100,7 +100,7 @@ For sufficiently small $`\delta`$, these two aliases together cover
 \frac{\delta}{a}\leq t\leq\frac{a t_0^2}{\delta}.
 ```
 
-At any delay in this interval, the two transcript laws coincide, regardless of the shot count or adaptive selection of bases and labels. Outside the interval use the fixed depolarizer pair above. At small delays $`0\leq t<\delta/a`$ its per-shot divergence is $`O(t\delta^2)=O(\delta^3)`$. At long delays $`t>a t_0^2/\delta`$, the same divergence estimate with the numerator bounded by $`4e^{-2\gamma t}`$ is $`O(e^{-2\gamma a t_0^2/\delta})=o(\delta^3)`$. With either comparison, an informative deterministic single delay needs $`\Omega(\delta^{-3})`$ shots by the same transcript argument. Taken together, the comparisons cover every choice of the deterministic delay as a function of $`d,\Lambda,\delta`$.
+At any delay in this interval, the two transcript laws coincide, regardless of the shot count or adaptive selection of bases and labels. Outside the interval use the fixed depolarizer pair above. At small delays $`0\leq t\lt\delta/a`$ its per-shot divergence is $`O(t\delta^2)=O(\delta^3)`$. At long delays $`t\gt a t_0^2/\delta`$, the same divergence estimate with the numerator bounded by $`4e^{-2\gamma t}`$ is $`O(e^{-2\gamma a t_0^2/\delta})=o(\delta^3)`$. With either comparison, an informative deterministic single delay needs $`\Omega(\delta^{-3})`$ shots by the same transcript argument. Taken together, the comparisons cover every choice of the deterministic delay as a function of $`d,\Lambda,\delta`$.
 
 ## Two dyadic delays give an intermediate exponent
 
