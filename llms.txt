@@ -1,0 +1,22 @@
+# Quantum Detailed Balance Readout
+
+> Optimal number of prepare–evolve–readout shots for testing detailed balance under a same-basis restriction.
+
+The unknown generator is time homogeneous, unital and Lindblad, at fixed dimension d≥3 with a known norm bound. The null is standard quantum detailed balance at I/d up to a Hamiltonian. The alternative has projected skew defect at least δ. The shot counts are cubic at one deterministic delay, power 5/2 at a deterministic dyadic pair, and quadratic with a sufficient fixed grid, in inverse defect. The dyadic pair fixes the ratio to two. Total free-evolution time has quadratic inverse-precision scaling for all three designs.
+
+## Research routes
+
+- [Model](science/model.md): hypotheses, measurements, norms, resources and theorem scopes.
+- [Observations](science/observations.md): same-basis kernel and the skew-adjoint quotient.
+- [Single delay](science/alias.md): physical generators, exact equalities, and first-order defect.
+- [Dyadic pair](science/two_delays.md): two-delay equality, implicit construction, and matching complexity.
+- [Statistical bounds](science/sampling.md): adaptive basis choices, relative entropy, rare transitions, and costs.
+- [Finite grid](science/delay_grid.md): common matrix logarithm and stable reconstruction.
+- [Bibliographic comparison](references/RELATED_WORK.md): inherited theory and neighboring observation models.
+
+## Study and reproduce
+
+- [Learning entry point](learning/README.md): educational anchor and reading route.
+- [Bridge](learning/BRIDGE.md): notation and a worked qutrit example.
+- [30 milestones](learning/MILESTONES.md): dependencies and understanding targets.
+- [Verification](verification/README.md): executable checks and their coverage.
