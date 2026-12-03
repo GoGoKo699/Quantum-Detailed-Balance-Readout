@@ -20,9 +20,9 @@ I+t\begin{pmatrix}s+\Delta&\pm k\\\mp k&s-\Delta\end{pmatrix}.
 
 The maps fix identity and their difference is $`2tkJ_{E_{33}}`$ at the base delay. The two active matrices have eigenvalues $`1+t(s\pm i\omega)`$. By the two-eigenvalue formula for a matrix function, the coefficient of the active skew block in $`N_+^{\,r}`$ is $`k/\omega`$ times the imaginary part of the scalar power with $`+i\omega`$. The spectator-3 difference at the shorter delay is also imaginary. Equality of these two coefficients makes $`T_+^{\,r}-T_-^{\,r}`$ a multiple of the same derivation. This gives the scalar condition
 ```math
-\operatorname{Im}\left[(1+t(b+ik))^r\right]/k
+\mathrm{Im}\left[(1+t(b+ik))^r\right]/k
 =
-\operatorname{Im}\left[(1+t(s+i\omega))^r\right]/\omega.
+\mathrm{Im}\left[(1+t(s+i\omega))^r\right]/\omega.
 ```
 
 All powers and logarithms here use the principal branch near identity. The difference of the two sides has an analytic factor $`r(r-1)t^2`$. The first two powers of $`t`$ cancel for all $`r`$, and the difference vanishes at $`r=0`$ and $`r=1`$ for all small $`t`$. Dividing by that factor gives
@@ -37,8 +37,8 @@ At $`t=0`$ this expression has its root at $`b=s`$ with derivative one. The impl
 The difference between the level-3 and active logarithm frequencies at positive $`k`$ is
 ```math
 D(r,t)=
-\operatorname{Im}\log(1+t(b+ik))
--\frac{k}{\omega}\operatorname{Im}\log(1+t(s+i\omega)).
+\mathrm{Im}\log(1+t(b+ik))
+-\frac{k}{\omega}\mathrm{Im}\log(1+t(s+i\omega)).
 ```
 
 The quadratic term is $`-k(b-s)t^2`$. The cubic coefficient, evaluated at $`b=s`$, is $`-k\Delta^2/3`$. Inserting the expansion of $`b`$ gives the coefficient $`-kr\Delta^2/6`$. At $`r=0`$ the divided scalar condition is exactly equality of the two normalized logarithm frequencies, so $`D(0,t)=0`$ identically. Analyticity therefore gives the uniform remainder
