@@ -1,6 +1,6 @@
 # Two delays at a fixed ratio of two
 
-A deterministic choice of the delays $`t,2t`$ gives a third minimax law. With dimension $`d\geq3`$ and generator norm bound fixed, the optimum shot count is $`\Theta(\delta^{-5/2})`$. The choice of $`t`$ may depend on the target defect $`\delta`$. Each shot may select either delay and any basis and input label using previous records. The pair of available delays is fixed before sampling. The precise behavior for arbitrary pairs of delays remains open here.
+A deterministic choice of the delays $`t,2t`$ gives a third minimax law. With dimension $`d\geq3`$ and generator norm bound fixed, the optimum shot count is $`\Theta(\delta^{-5/2})`$. The choice of $`t`$ may depend on the target defect $`\delta`$. Each shot may select either delay and any basis and input label using previous records. The pair of available delays is fixed before sampling. The [arbitrary-pair theorem](arbitrary_delays.md) proves that this dyadic choice attains the optimal shot exponent over all two-delay menus chosen deterministically.
 
 ## An exact physical alias
 

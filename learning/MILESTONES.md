@@ -230,13 +230,13 @@ The first 12 milestones connect states, maps, readout, and statistical testing t
 
 **Connection.** M22–M24 and M27 support an experimental resource comparison rather than a comparison of derivatives alone. [Sampling and time budgets](../science/sampling.md)
 
-### M29 · Cancel the first-order bias with two delays
+### M29 · Optimize the two-delay design
 
-**Question.** What extra condition follows from knowing the readout at both $`t`$ and $`2t`$?
+**Question.** Why can the experiment achieve the optimal exponent with the pair $`t,2t`$ even when it could pick any two times?
 
-**Target.** Derive the cancellation in $`2B_t-B_{2t}`$ and the matching $`\delta^{-5/2}`$ shot law. In the converse, identify the block structure that makes both the first-step and squared-channel differences Hamiltonian derivations. Explain why this result fixes the ratio of the two delays.
+**Target.** Derive the cancellation in $`2B_t-B_{2t}`$ and its $`\delta^{-5/2}`$ shot cost. In the converse, identify the scalar condition that makes the channel difference a derivation at a fractional delay. Explain why the hidden defect is proportional to the product of the two times and why a very short companion shot contributes little information.
 
-**Connection.** M13, M19, M21–M23, and M25 link the exact ambiguity to the choice $`t=\Theta(\sqrt\delta)`$. Compare the two-delay exponent with both endpoint designs. [Two-delay theorem](../science/two_delays.md)
+**Connection.** M13, M19, M21–M23, and M25 link the exact ambiguity to the attaining choice $`t=\Theta(\sqrt\delta)`$. Compare the two-delay exponent with both endpoint designs. [Arbitrary-pair theorem](../science/arbitrary_delays.md) · [Dyadic estimator](../science/two_delays.md)
 
 ### M30 · Reconstruct the whole argument
 
@@ -244,4 +244,4 @@ The first 12 milestones connect states, maps, readout, and statistical testing t
 
 **Target.** Connect the blind channel direction, the qutrit logarithm’s balance violation, finite-delay bias, rare jumps, and the shared-polynomial stability estimate. State which claims rely on exact same-basis access, a bounded time-homogeneous generator, and fixed dimension.
 
-**Connection.** M12 and M16–M29 give the complete logic. Explain the shot exponents $`3,5/2,2`$ for one delay, the pair $`t,2t`$, and a fixed grid within the same measurement setting. Use the [verification notes](../verification/README.md) to reproduce the finite examples and the [scientific model](../science/model.md) for the theorem’s scope.
+**Connection.** M12 and M16–M29 give the complete logic. Explain the shot exponents $`3,5/2,2`$ for one delay, two optimized deterministic delays, and a fixed grid within the same measurement setting. Use the [verification notes](../verification/README.md) to reproduce the finite examples and the [scientific model](../science/model.md) for the theorem’s scope.

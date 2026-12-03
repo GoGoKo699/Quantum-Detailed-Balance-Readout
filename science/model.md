@@ -20,16 +20,16 @@ p_{j|i}(t)=\mathrm{Tr}\!\left[P_j e^{tL}(P_i)\right].
 
 Readout includes stays and all transitions. Experiments use ideal state preparation, basis changes, timing, and readout. No ancillas or interventions are used during a shot. Basis and input choices may adapt to previous data.
 
-A **one-delay** design fixes one deterministic delay before sampling. A **dyadic two-delay** design fixes the pair $`t,2t`$ before sampling. The scale may depend on the target defect, dimension and norm bound. The theorem uses a hard shot budget and worst-case error at most $`1/3`$. Classical computation and basis changes are unconstrained. Free-evolution time is the sum of all shot delays.
+A **one-delay** design fixes one deterministic delay before sampling. A **two-delay** design fixes two times before sampling. Each time may depend on the target defect, dimension and norm bound. A dyadic design fixes their ratio to two. The theorem uses a hard shot budget and worst-case error at most $`1/3`$. Classical computation and basis changes are unconstrained. Free-evolution time is the sum of all shot delays.
 
 ## Main results
 
 | Available delays | Optimal shots at fixed dimension | Mechanism |
 | --- | --- | --- |
 | One preselected delay | $`\Theta(\delta^{-3})`$ | An exact ambiguity hides a defect proportional to the delay |
-| The prescribed pair $`t,2t`$ | $`\Theta(\delta^{-5/2})`$ | A different exact ambiguity hides a defect quadratic in the delay |
+| Two optimized deterministic delays | $`\Theta(\delta^{-5/2})`$ | Two small delays can hide a defect proportional to their product |
 | A fixed grid of at most $`2D-1`$ delays | $`\Theta(\delta^{-2})`$ | A common logarithm polynomial gives stable projected reconstruction |
 
-The [measurement quotient](observations.md) identifies what basis transitions see. The [single-delay construction](alias.md) and [dyadic construction](two_delays.md) give exact indistinguishability between physical primitive generators. The [sampling proof](sampling.md) turns these into lower bounds. The [fixed-grid reconstruction](delay_grid.md) reaches the quadratic lower bound, which also allows adaptive choice of delays.
+The [measurement quotient](observations.md) identifies what basis transitions see. The [single-delay construction](alias.md) and [arbitrary-ratio construction](arbitrary_delays.md) give exact indistinguishability between physical primitive generators. The lower bounds combine these examples with the [relative-entropy estimates](sampling.md#one-hard-pair-for-all-delays). The [fixed-grid reconstruction](delay_grid.md) reaches the quadratic lower bound, which also allows adaptive choice of delays.
 
-The laws hold as $`\delta`$ decreases at fixed dimension and norm bound. The dyadic theorem concerns the specified ratio. The grid uses 15 delays for a qutrit and estimates the defect by a minimum-distance fit. Its constants, fitting cost, and the minimum size of an unrestricted time menu are further questions.
+The laws hold as $`\delta`$ decreases at fixed dimension and norm bound. A dyadic pair attains the best two-delay exponent. The grid uses 15 delays for a qutrit and estimates the defect by a minimum-distance fit. Its constants, fitting cost, and the minimum menu size for quadratic shot scaling are further questions.
