@@ -18,4 +18,4 @@
 
 [Arad et al.](https://arxiv.org/abs/2606.20535) learn local Lindbladians from finite-time Pauli-transfer data with product preparations and Pauli readouts. Preparation and measurement axes can be chosen independently. Their scale analysis includes the number of qubits and a local strength bound. The present fixed-dimension result quantifies how the matched-basis restriction changes the optimal shot count as the delay design changes.
 
-The contribution is an exact physical obstruction at one and at two dyadic delays, a sharp shot penalty in each case, and a fixed grid that reaches the quadratic shot law with the same measurement access.
+The contribution is an exact physical obstruction at one and at any two sufficiently small delays, a sharp minimax shot penalty for one or two deterministic delays, and a fixed grid that reaches the quadratic shot law with the same measurement access. The optimized two-delay comparison also covers a ratio that degenerates with the target defect and a menu containing one very long delay.

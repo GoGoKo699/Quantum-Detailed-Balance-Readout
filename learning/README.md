@@ -15,6 +15,6 @@ The [bridge](BRIDGE.md) translates the source’s conventions, works through the
 | What one shot observes and what detailed balance means | [Model](../science/model.md) |
 | How the qutrit generators can differ under identical data | [Exact ambiguity](../science/alias.md) |
 | Why one delay needs cubic shot scaling | [Sampling laws](../science/sampling.md) |
-| Why the pair of delays $`t,2t`$ gives a $`5/2`$ exponent | [Two-delay analysis](../science/two_delays.md) |
+| Why two optimized delays give a $`5/2`$ exponent | [Arbitrary-pair theorem](../science/arbitrary_delays.md) · [Dyadic estimator](../science/two_delays.md) |
 | Why a fixed grid restores quadratic scaling | [Finite delay grid](../science/delay_grid.md) |
 | How to reproduce the finite checks | [Verification](../verification/README.md) |

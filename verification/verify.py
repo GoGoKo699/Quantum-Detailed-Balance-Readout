@@ -5,7 +5,7 @@ from math import comb
 
 import numpy as np
 from scipy.linalg import expm, logm, null_space
-from scipy.optimize import root
+from scipy.optimize import brentq, root
 
 
 ATOL = 1e-10
@@ -254,6 +254,106 @@ def verify_two_delay_alias():
         )
 
 
+def ratio_series(delay, ratio, spectator_rate, center, k, omega):
+    """Evaluate the divided scalar equation and its divided ratio increment."""
+    spectator = complex(spectator_rate, k)
+    active = complex(center, omega)
+    coefficient = 0.5
+    ratio_increment = 0.0
+    delay_power = 1.0
+    equation = 0.0
+    increment = 0.0
+    for degree in range(2, 25):
+        moments = (spectator**degree).imag / k - (active**degree).imag / omega
+        equation += coefficient * delay_power * moments
+        increment += ratio_increment * delay_power * moments
+        ratio_increment = (coefficient - degree * ratio_increment) / (degree + 1)
+        coefficient *= (ratio - degree) / (degree + 1)
+        delay_power *= delay
+    return equation, increment
+
+
+def ratio_channel(delay, signed_k, splitting, center, spectator_rate, common_phase):
+    active = np.array(
+        [[center + splitting, signed_k], [-signed_k, center - splitting]]
+    )
+    coherences = np.diag(
+        [center + 1j * common_phase, spectator_rate + 1j * signed_k]
+    )
+    offset = center * np.eye(8)
+    offset[:2, :2] = active
+    offset[4:, 4:] = realification(coherences)
+    return np.eye(8) + delay * offset
+
+
+def verify_arbitrary_delay_alias(rng):
+    operators = coherence_basis()
+    derivations = derivation_basis(operators, dimension=3)
+    projectors = [
+        operators.conj().T @ basis_projectors(3, rng) for _ in range(20)
+    ]
+    center, splitting, k = -1.0, 0.04, 0.09
+    omega = np.sqrt(k**2 - splitting**2)
+    delays = (0.01, 0.03, 0.08)
+    ratios = (1e-8, 0.01, 0.25, 0.5, 0.7, 0.9999)
+    min_choi_gap = float("inf")
+    max_null_defect = 0.0
+    max_residual = 0.0
+    max_probability_gap = 0.0
+    for delay in delays:
+        for ratio in ratios:
+            def divided_equation(spectator_rate):
+                return ratio_series(delay, ratio, spectator_rate, center, k, omega)[0]
+
+            spectator_rate = brentq(divided_equation, center - 0.05, center + 0.05)
+            _, increment = ratio_series(
+                delay, ratio, spectator_rate, center, k, omega
+            )
+            # At the root, the logarithm discrepancy is k t² times the
+            # difference of the divided equations at r and zero.
+            frequency_discrepancy = k * delay**2 * ratio * increment
+            scaled_defect = abs(2 * increment / (delay * splitting**2))
+            assert abs(scaled_defect - 1 / 3) < 1.4 * delay
+            common_phase = (1 + delay * center) * np.tan(frequency_discrepancy) / delay
+            generators = []
+            defects = []
+            for signed_k in (k, -k):
+                channel = ratio_channel(
+                    delay, signed_k, splitting, center, spectator_rate, common_phase
+                )
+                generator = logm(channel) / delay
+                generator_full = operators @ generator @ operators.conj().T
+                conditional = conditionally_positive_choi(generator_full, 3)
+                assert np.linalg.norm(conditional - conditional.conj().T) < ATOL
+                assert np.max(np.linalg.eigvals(generator).real) < -0.5
+                assert np.linalg.norm(expm(delay * generator) - channel) < ATOL
+                min_choi_gap = min(min_choi_gap, np.linalg.eigvalsh(conditional).min())
+                defects.append(np.linalg.norm(skew_quotient(generator, derivations)))
+                generators.append(generator)
+            max_null_defect = max(max_null_defect, defects[0])
+            expected = np.sqrt(2 / 3) * 2 * abs(frequency_discrepancy) / delay
+            assert abs(defects[1] - expected) < ATOL
+            for observed_delay in (ratio * delay, delay):
+                left, right = (expm(observed_delay * gen) for gen in generators)
+                difference = left - right
+                max_residual = max(
+                    max_residual,
+                    np.linalg.norm(derivation_residual(difference, derivations)),
+                )
+                probability_gap = max(
+                    np.max(np.abs(p.conj().T @ difference @ p)) for p in projectors
+                )
+                max_probability_gap = max(max_probability_gap, probability_gap)
+    assert min_choi_gap > 0.2
+    assert max(max_null_defect, max_residual, max_probability_gap) < ATOL
+    print(f"Exact qutrit alias at {len(delays) * len(ratios)} delay pairs")
+    print(
+        f"  min Choi gap {min_choi_gap:.8f}  max null defect {max_null_defect:.2e}"
+        f"  max observation quotient residual {max_residual:.2e}"
+        f"  max sampled probability gap {max_probability_gap:.2e}"
+    )
+
+
 def rational_projector_coordinates(dimension, rng):
     """Sample rational unitaries and reduce projector functionals modulo PRIME."""
     unitary = np.eye(dimension, dtype=np.int64)
@@ -479,6 +579,7 @@ def main():
     verify_two_delay_alias()
     verify_observation_ranks(rng)
     verify_fixed_grid(operators, derivations, dissipator, coherent, rng)
+    verify_arbitrary_delay_alias(rng)
     print("All finite checks passed.")
 
 

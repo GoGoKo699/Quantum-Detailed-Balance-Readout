@@ -15,7 +15,7 @@ Here $`\mathcal P`$ takes the skew part and projects orthogonally onto the compl
 | Allowed delays | Optimum number of shots |
 | --- | ---: |
 | One delay chosen deterministically before data collection, which may depend on $`\delta`$ | $`\Theta(\delta^{-3})`$ |
-| Two dyadic delays $`t,2t`$, with $`t`$ chosen deterministically | $`\Theta(\delta^{-5/2})`$ |
+| Two optimized delays chosen deterministically before data collection | $`\Theta(\delta^{-5/2})`$ |
 | Optimized fixed finite menu of delays | $`\Theta(\delta^{-2})`$ |
 | Arbitrary delays chosen predictably from previous records and private randomness | $`\Theta(\delta^{-2})`$ |
 
@@ -102,9 +102,9 @@ For sufficiently small $`\delta`$, these two aliases together cover
 
 At any delay in this interval, the two transcript laws coincide, regardless of the shot count or adaptive selection of bases and labels. Outside the interval use the fixed depolarizer pair above. At small delays $`0\leq t\lt\delta/a`$ its per-shot divergence is $`O(t\delta^2)=O(\delta^3)`$. At long delays $`t\gt a t_0^2/\delta`$, the same divergence estimate with the numerator bounded by $`4e^{-2\gamma t}`$ is $`O(e^{-2\gamma a t_0^2/\delta})=o(\delta^3)`$. With either comparison, an informative deterministic single delay needs $`\Omega(\delta^{-3})`$ shots by the same transcript argument. Taken together, the comparisons cover every choice of the deterministic delay as a function of $`d,\Lambda,\delta`$.
 
-## Two dyadic delays give an intermediate exponent
+## Two optimized delays give an intermediate exponent
 
-The [dyadic alias and sampling theorem](two_delays.md) treats the constrained menu $`t,2t`$. Richardson cancellation reduces the quotient-estimation bias to $`O(t^2)`$ while preserving the $`O(1/(mt))`$ variance for $`m`$ shots per measured direction. Taking $`t`$ of order $`\sqrt{\delta}`$ gives the $`O(\delta^{-5/2})`$ upper bound. The exact two-delay alias has defect of order $`t^2`$. It combines with the depolarizer comparison here to give a matching lower bound, including long dyadic delays. The optimum over general pairs of distinct delays remains open.
+For $`t,2t`$, the [dyadic estimator](two_delays.md#matching-shot-bounds) uses Richardson cancellation to reduce the quotient-estimation bias to $`O(t^2)`$ while preserving $`O(1/(mt))`$ variance for $`m`$ shots per measured direction. Taking $`t`$ of order $`\sqrt{\delta}`$ gives the $`O(\delta^{-5/2})`$ upper bound. The [arbitrary-pair converse](arbitrary_delays.md#converse-across-the-two-timescales) uses physical aliases and the depolarizer comparison to match that bound uniformly over all two-delay designs chosen deterministically.
 
 ## A fixed delay grid attains the quadratic shot law
 
