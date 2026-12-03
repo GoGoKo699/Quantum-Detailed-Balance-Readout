@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
-      CAPTURE_REVISION: '103f1008e21d89b9db518405b6e0a8680589eba8'
+      CAPTURE_REVISION: '654f004e3c86b932dbe22585ce8971100dd5f898'
       PROBE_PAGE: 'science/arbitrary_delays.md'
     steps:
       - name: Check out validation code and its source history
